@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samuel Megolla Expósito | Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Samuel Megolla Expósito, final-year Computer Engineering student at Universidad de La Laguna. Full-stack TypeScript, C++ and computer vision projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Samuel Megolla Expósito | Software Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack TypeScript, C++ and computer vision projects by a final-year Computer Engineering student."
+    />
+    <meta name="theme-color" content="#0c0d0f" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before the first paint to avoid a flash.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {
+        // Storage can be blocked; the dark default still applies.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
