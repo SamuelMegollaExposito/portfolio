@@ -68,6 +68,13 @@ export interface Profile {
   cvPath: string | null;
 }
 
+/** A piece of the interactive pile in the hero. */
+export interface HeroBlock {
+  label: string;
+  size: 'sm' | 'md' | 'lg';
+  tone: 'accent' | 'ink' | 'soft';
+}
+
 export interface Education {
   degree: Localized;
   school: Localized;

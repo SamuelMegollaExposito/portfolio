@@ -2,7 +2,7 @@
  * Single source of truth for the content of the site.
  * Edit this file to update personal details, projects, skills or education.
  */
-import type { Education, FeaturedProject, Localized, Profile, Repository, SkillGroup } from './types';
+import type { Education, FeaturedProject, HeroBlock, Localized, Profile, Repository, SkillGroup } from './types';
 
 const GITHUB = 'https://github.com/SamuelMegollaExposito';
 
@@ -17,8 +17,8 @@ export const profile: Profile = {
     es: 'San Cristóbal de La Laguna, España',
   },
   bio: {
-    en: 'I build full-stack applications in TypeScript and care about what happens underneath: transactions, caching, concurrency and clear architecture. C++ is where I learned to think about the machine.',
-    es: 'Desarrollo aplicaciones full-stack en TypeScript y me importa lo que ocurre por debajo: transacciones, caché, concurrencia y una arquitectura clara. Con C++ aprendí a pensar en la máquina.',
+    en: 'I love programming. I build web applications from start to finish, and I enjoy trying out different technologies to learn how they work. These days I mostly write TypeScript.',
+    es: 'Me encanta programar. Hago aplicaciones y webs de principio a fin, y me gusta trastear con distintas tecnologías para aprender cómo funcionan. Ahora mismo escribo sobre todo TypeScript.',
   },
   availability: {
     en: 'Open to junior developer roles',
@@ -29,6 +29,24 @@ export const profile: Profile = {
   linkedinUrl: 'https://www.linkedin.com/in/samuel-megolla-973818455/',
   cvPath: null,
 };
+
+/** Blocks of the interactive pile at the top of the page. About a dozen fit well. */
+export const heroBlocks: HeroBlock[] = [
+  { label: 'TypeScript', size: 'lg', tone: 'accent' },
+  { label: 'React', size: 'lg', tone: 'ink' },
+  { label: 'PostgreSQL', size: 'lg', tone: 'soft' },
+  { label: 'C++', size: 'lg', tone: 'ink' },
+  { label: 'Docker', size: 'md', tone: 'accent' },
+  { label: 'Node.js', size: 'md', tone: 'soft' },
+  { label: 'Python', size: 'lg', tone: 'soft' },
+  { label: 'Redis', size: 'md', tone: 'accent' },
+  { label: 'Fastify', size: 'md', tone: 'ink' },
+  { label: 'Prisma', size: 'sm', tone: 'soft' },
+  { label: 'Linux', size: 'md', tone: 'soft' },
+  { label: 'Git', size: 'md', tone: 'ink' },
+  { label: 'Tailwind', size: 'sm', tone: 'accent' },
+  { label: 'SQL', size: 'sm', tone: 'ink' },
+];
 
 export const featuredProjects: FeaturedProject[] = [
   {
@@ -282,8 +300,8 @@ export const featuredProjects: FeaturedProject[] = [
       es: 'Visión por computador en tiempo real, suavizado de señal y físicas 2D de cuerpos rígidos.',
     },
     overview: {
-      en: 'MediaPipe finds 21 points on each hand. The game turns them into a position, an angle and a gesture, and feeds those into a Pymunk simulation. The hand at the top of this site uses the same gesture rules, ported to TypeScript.',
-      es: 'MediaPipe localiza 21 puntos en cada mano. El juego los convierte en posición, ángulo y gesto, y con ellos alimenta una simulación en Pymunk. La mano del inicio de esta web usa las mismas reglas de gestos, portadas a TypeScript.',
+      en: 'MediaPipe finds 21 points on each hand. The game turns them into a position, an angle and a gesture, and feeds those into a Pymunk simulation.',
+      es: 'MediaPipe localiza 21 puntos en cada mano. El juego los convierte en posición, ángulo y gesto, y con ellos alimenta una simulación en Pymunk.',
     },
     highlights: [
       {
@@ -491,15 +509,15 @@ export const education: Education = {
 
 export const aboutParagraphs: Localized[] = [
   {
-    en: 'I started in 2022 with small C++ programs: conditionals, loops, reading files. University then took me through algorithms, formal languages, networks and security.',
-    es: 'Empecé en 2022 con pequeños programas en C++: condicionales, bucles, lectura de ficheros. Después, la carrera me llevó por algoritmos, lenguajes formales, redes y seguridad.',
+    en: 'I’m Samuel. I live in Tenerife and I’m in the final year of my Computer Engineering degree at Universidad de La Laguna, where I started out with C++ in 2022.',
+    es: 'Soy Samuel, vivo en Tenerife y estoy en el último curso de Ingeniería Informática en la Universidad de La Laguna, donde empecé con C++ en 2022.',
   },
   {
-    en: 'Outside class I build complete applications to see how the pieces fit together: a database that protects its own rules, an API that survives when the cache goes down, an interface that is pleasant to use.',
-    es: 'Fuera de clase desarrollo aplicaciones completas para ver cómo encajan las piezas: una base de datos que protege sus propias reglas, una API que aguanta cuando cae la caché, una interfaz agradable de usar.',
+    en: 'What I enjoy most is making things: applications, websites, or experiments like a game you control by moving your hands in front of a webcam. I also like the work around the code, from understanding the problem to designing the database and checking that everything works.',
+    es: 'Lo que más me gusta es crear cosas: aplicaciones, webs o experimentos como un juego que se controla moviendo las manos delante de la webcam. También disfruto de lo que rodea al código, desde entender el problema hasta diseñar la base de datos y comprobar que todo funciona.',
   },
   {
-    en: 'I am looking for a first team where I can ship real software, get honest code reviews and keep learning.',
-    es: 'Busco un primer equipo donde entregar software real, recibir revisiones de código sinceras y seguir aprendiendo.',
+    en: 'I like tinkering with different technologies and learning as I go, which is why my projects range from Redis queues to computer vision. Now I’m looking for my first job as a developer, and I’m keen to learn from people with more experience.',
+    es: 'Me gusta trastear con tecnologías distintas y aprender sobre la marcha, por eso en mis proyectos hay desde colas con Redis hasta visión por computador. Ahora busco mi primer trabajo como desarrollador y tengo ganas de aprender de gente con más experiencia.',
   },
 ];

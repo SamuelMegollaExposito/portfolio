@@ -46,7 +46,7 @@ export function ProjectCover({ cover }: { cover: Cover }) {
       return (
         <div className={`${frame} flex items-center justify-evenly p-5`}>
           {SAMPLE_HANDS.slice(1).map(({ id, landmarks }) => (
-            <HandSkeleton key={id} landmarks={landmarks} label={ui.hand.gestures[id]} className="h-4/5 w-1/3 min-w-0" />
+            <HandSkeleton key={id} landmarks={landmarks} label={ui.gestures[id]} className="h-4/5 w-1/3 min-w-0" />
           ))}
         </div>
       );

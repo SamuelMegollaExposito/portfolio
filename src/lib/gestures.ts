@@ -1,11 +1,9 @@
 /**
- * Port of `analyze_gestures` from the Gesture Physics project (Python, MediaPipe).
- * A hand is 21 landmarks in normalized coordinates, where index 0 is the wrist.
+ * Sample hands for the Gesture Physics cover, in the format MediaPipe returns:
+ * 21 landmarks in normalized coordinates, where index 0 is the wrist.
  */
 export type Gesture = 'MOVE' | 'SHOOT' | 'SWING' | 'GRAB';
 export type Point = readonly [x: number, y: number];
-
-const PINCH_THRESHOLD = 0.055;
 
 export const HAND_CONNECTIONS: readonly (readonly [number, number])[] = [
   [0, 1],
@@ -82,23 +80,3 @@ export const SAMPLE_HANDS: readonly { id: Gesture; landmarks: readonly Point[] }
   { id: 'GRAB', landmarks: withPose(pinch) },
   { id: 'SWING', landmarks: withPose(thumbFolded, middleFolded, ringFolded) },
 ];
-
-export function classifyGesture(landmarks: readonly Point[]): Gesture {
-  const distance = (a: number, b: number): number => {
-    const [from, to] = [landmarks[a], landmarks[b]];
-    if (!from || !to) throw new RangeError('A hand needs 21 landmarks');
-    return Math.hypot(from[0] - to[0], from[1] - to[1]);
-  };
-  // A finger is extended when its tip is farther from the wrist than its middle joint.
-  const isExtended = (tip: number, joint: number) => distance(tip, 0) > distance(joint, 0);
-
-  const index = isExtended(8, 6);
-  const middle = isExtended(12, 10);
-  const ring = isExtended(16, 14);
-  const pinky = isExtended(20, 18);
-
-  if (distance(4, 8) < PINCH_THRESHOLD) return 'GRAB';
-  if (index && pinky && !middle && !ring) return 'SWING';
-  if (index && !middle && !ring && !pinky) return 'SHOOT';
-  return 'MOVE';
-}

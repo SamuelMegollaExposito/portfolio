@@ -4,7 +4,7 @@ import { profile } from '../data/portfolio';
 import { asset } from '../lib/asset';
 import { usePreferences } from '../preferences/context';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { GesturePanel } from './GesturePanel';
+import { StackPile } from './StackPile';
 import { ButtonLink } from './ui';
 
 export function Hero() {
@@ -37,7 +37,7 @@ export function Hero() {
             <ArrowDown size={16} aria-hidden="true" />
           </ButtonLink>
           {profile.cvPath && (
-            <ButtonLink href={asset(profile.cvPath)} download>
+            <ButtonLink href={asset(profile.cvPath)} download="CV-Samuel-Megolla-Exposito.pdf">
               <FileDown size={18} aria-hidden="true" />
               {ui.downloadCv}
             </ButtonLink>
@@ -56,7 +56,7 @@ export function Hero() {
           </ButtonLink>
         </div>
       </div>
-      <GesturePanel />
+      <StackPile />
     </motion.section>
   );
 }
