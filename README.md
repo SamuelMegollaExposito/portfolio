@@ -9,10 +9,9 @@ Personal website of **Samuel Megolla Expósito**, final-year Computer Engineerin
 - Projects with category filters and a detail drawer
 - Responsive, keyboard accessible and respectful of reduced-motion settings
 
-The hand on the home page is a TypeScript port of the gesture classifier from
-[my webcam physics game](https://github.com/SamuelMegollaExposito/Reconocimiento-de-gestos-y-motor-de-f-sicas-2D).
+The blocks at the top of the page have real physics: grab one with the mouse or a finger and throw it.
 
-**Stack:** React, TypeScript (strict), Vite, Tailwind CSS, Framer Motion and Lucide.
+**Stack:** React, TypeScript (strict), Vite, Tailwind CSS, Framer Motion, Matter.js and Lucide.
 
 ## Local development
 
@@ -65,9 +64,9 @@ Every visible text has an `en` and an `es` version, and the build fails if one i
 
 Smaller projects go in `repositories`, which feeds the "More work" list.
 
-### Add the CV
+### Update the CV
 
-Save the file as `public/cv.pdf` and set `cvPath: 'cv.pdf'` in `profile`. The download button appears on its own.
+Replace `public/cv.pdf`. To hide the download button, set `cvPath: null` in `profile`.
 
 ## Deployment
 
@@ -83,7 +82,7 @@ src/
   data/          Site content and its types
   i18n/          Interface labels in both languages
   preferences/   Language and theme state
-  lib/           Gesture classifier and asset paths
+  lib/           Block physics, hand poses and asset paths
   components/    Page sections and shared UI
 public/          Screenshots and favicon
 ```
