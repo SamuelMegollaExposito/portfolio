@@ -27,7 +27,7 @@ export const profile: Profile = {
   email: 'megollaexposito@gmail.com',
   githubUrl: GITHUB,
   linkedinUrl: 'https://www.linkedin.com/in/samuel-megolla-973818455/',
-  cvPath: null,
+  cvPath: 'cv.pdf',
 };
 
 /** Blocks of the interactive pile at the top of the page. About a dozen fit well. */
