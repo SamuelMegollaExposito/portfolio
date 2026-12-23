@@ -5,6 +5,7 @@ import { FeaturedProjects } from './components/FeaturedProjects';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { MoreWork } from './components/MoreWork';
+import { Spotlight } from './components/Spotlight';
 import { TechStack } from './components/TechStack';
 import { usePreferences } from './preferences/context';
 
@@ -19,6 +20,7 @@ export function App() {
       >
         {ui.skipToContent}
       </a>
+      <Spotlight />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
