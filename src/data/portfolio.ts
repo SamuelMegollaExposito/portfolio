@@ -16,10 +16,16 @@ export const profile: Profile = {
     en: 'San Cristóbal de La Laguna, Spain',
     es: 'San Cristóbal de La Laguna, España',
   },
-  bio: {
-    en: 'I love programming. I build web applications from start to finish, and I enjoy trying out different technologies to learn how they work. These days I mostly write TypeScript.',
-    es: 'Me encanta programar. Hago aplicaciones y webs de principio a fin, y me gusta trastear con distintas tecnologías para aprender cómo funcionan. Ahora mismo escribo sobre todo TypeScript.',
-  },
+  bio: [
+    {
+      en: 'I’m passionate about building useful software from start to finish, from applications and tools to complete web platforms. University and my personal projects have let me work with many languages and architectures, which helps me adapt quickly to any tech stack.',
+      es: 'Me apasiona construir software útil de principio a fin, desde aplicaciones y herramientas hasta plataformas web completas. Mi paso por la universidad y mis proyectos personales me han permitido trabajar con múltiples lenguajes y arquitecturas, lo que me facilita adaptarme rápido a cualquier stack tecnológico.',
+    },
+    {
+      en: 'Versatile, resourceful and focused on writing clean, efficient code.',
+      es: 'Versátil, resolutivo y enfocado en escribir código limpio y eficaz.',
+    },
+  ],
   availability: {
     en: 'Open to junior developer roles',
     es: 'Disponible para puestos de desarrollo junior',
@@ -57,7 +63,7 @@ export const featuredProjects: FeaturedProject[] = [
     categories: ['full-stack'],
     summary: {
       en: 'URL shortener with live click analytics. Redirects are served from Redis, and every click is recorded in the background.',
-      es: 'Acortador de URL con analítica de clics en vivo. Las redirecciones se sirven desde Redis y cada clic se registra en segundo plano.',
+      es: 'Acortador de URL con analítica en vivo. Redis sirve las redirecciones y los clics se guardan en segundo plano.',
     },
     demonstrates: {
       en: 'Low-latency API design, distributed rate limiting and event-driven processing.',
@@ -150,7 +156,7 @@ export const featuredProjects: FeaturedProject[] = [
         es: 'Las alertas de stock bajo se ordenan por gravedad y sugieren una cantidad de reposición.',
       },
     ],
-    stack: ['TypeScript', 'Express', 'React', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'Docker'],
+    stack: ['TypeScript', 'Express', 'React', 'PostgreSQL', 'Prisma', 'Docker'],
     repoUrl: `${GITHUB}/nexus-erp-inventory`,
     runLocally: `git clone ${GITHUB}/nexus-erp-inventory.git\ncd nexus-erp-inventory\ndocker compose up --build`,
     cover: {
@@ -178,8 +184,8 @@ export const featuredProjects: FeaturedProject[] = [
     origin: 'personal',
     categories: ['full-stack'],
     summary: {
-      en: 'Collaborative trip planner with a drag-and-drop itinerary, a live map and a budget that compares plan and reality.',
-      es: 'Planificador de viajes colaborativo con itinerario drag & drop, mapa en vivo y un presupuesto que compara lo previsto con lo real.',
+      en: 'Collaborative trip planner with a drag-and-drop itinerary, a live map and budget tracking.',
+      es: 'Planificador de viajes colaborativo con itinerario drag & drop, mapa en vivo y control de presupuesto.',
     },
     demonstrates: {
       en: 'Rich interfaces with optimistic updates, collaboration permissions and consistent transactions.',
@@ -236,7 +242,7 @@ export const featuredProjects: FeaturedProject[] = [
     categories: ['full-stack'],
     summary: {
       en: 'Social network for code snippets and UI components, with a Monaco editor and previews that run as you type.',
-      es: 'Red social de fragmentos de código y componentes de UI, con editor Monaco y vistas previas que se ejecutan mientras escribes.',
+      es: 'Red social de fragmentos de código y componentes de UI, con editor Monaco y vista previa al instante.',
     },
     demonstrates: {
       en: 'Safe execution of untrusted code, full-text search in PostgreSQL and version history.',
@@ -329,7 +335,7 @@ export const featuredProjects: FeaturedProject[] = [
     categories: ['systems', 'university'],
     summary: {
       en: 'Command-line tool in C++17 that reads an HTML file and reports its structure, tags, attributes and comments.',
-      es: 'Herramienta de línea de comandos en C++17 que lee un archivo HTML e informa de su estructura, etiquetas, atributos y comentarios.',
+      es: 'Herramienta de consola en C++17 que analiza un archivo HTML: estructura, etiquetas, atributos y comentarios.',
     },
     demonstrates: {
       en: 'Object-oriented C++, regular expressions and text processing with the standard library.',
@@ -372,30 +378,6 @@ export const repositories: Repository[] = [
     categories: ['full-stack'],
     repoUrl: `${GITHUB}/uptime-monitor`,
     inProgress: true,
-  },
-  {
-    name: 'p02_Cadenas_Y_Lenguajes',
-    title: { en: 'Strings and Languages', es: 'Cadenas y lenguajes' },
-    description: {
-      en: 'Classes for symbols, alphabets, strings and formal languages.',
-      es: 'Clases para símbolos, alfabetos, cadenas y lenguajes formales.',
-    },
-    year: 2026,
-    language: 'C++',
-    categories: ['systems', 'university'],
-    repoUrl: `${GITHUB}/p02_Cadenas_Y_Lenguajes`,
-  },
-  {
-    name: 'p01_GradeManager_CyA',
-    title: { en: 'Grade Manager', es: 'Gestor de calificaciones' },
-    description: {
-      en: 'Student grades loaded from a file and managed with associative containers.',
-      es: 'Calificaciones cargadas desde archivo y gestionadas con contenedores asociativos.',
-    },
-    year: 2026,
-    language: 'C++',
-    categories: ['systems', 'university'],
-    repoUrl: `${GITHUB}/p01_GradeManager_CyA`,
   },
   {
     name: 'DSI_junio2025-api',
@@ -446,30 +428,6 @@ export const repositories: Repository[] = [
     categories: ['systems', 'university'],
     repoUrl: `${GITHUB}/p01_SSI_vernam`,
   },
-  {
-    name: '10',
-    title: { en: 'Files and Text', es: 'Ficheros y texto' },
-    description: {
-      en: 'First-year exercises on files: text encryption, word ordering and vowel rotation.',
-      es: 'Ejercicios de primero sobre ficheros: cifrado de texto, ordenación de palabras y rotación de vocales.',
-    },
-    year: 2022,
-    language: 'C++',
-    categories: ['systems', 'university'],
-    repoUrl: `${GITHUB}/10`,
-  },
-  {
-    name: 'Practia06',
-    title: { en: 'Conditionals and Loops', es: 'Alternativas e iteraciones' },
-    description: {
-      en: 'Some of my first C++ programs, from my first semester.',
-      es: 'Algunos de mis primeros programas en C++, del primer cuatrimestre.',
-    },
-    year: 2022,
-    language: 'C++',
-    categories: ['systems', 'university'],
-    repoUrl: `${GITHUB}/Practia06`,
-  },
 ];
 
 export const skillGroups: SkillGroup[] = [
@@ -509,15 +467,15 @@ export const education: Education = {
 
 export const aboutParagraphs: Localized[] = [
   {
-    en: 'I’m Samuel. I live in Tenerife and I’m in the final year of my Computer Engineering degree at Universidad de La Laguna, where I started out with C++ in 2022.',
-    es: 'Soy Samuel, vivo en Tenerife y estoy en el último curso de Ingeniería Informática en la Universidad de La Laguna, donde empecé con C++ en 2022.',
+    en: 'I’m Samuel. I live in Tenerife and I’m in the final year of my Computer Engineering degree at Universidad de La Laguna, where I started programming and developing in 2022.',
+    es: 'Soy Samuel, vivo en Tenerife y estoy en el último curso de Ingeniería Informática en la Universidad de La Laguna, donde empecé a programar y desarrollar en 2022.',
   },
   {
-    en: 'What I enjoy most is making things: applications, websites, or experiments like a game you control by moving your hands in front of a webcam. I also like the work around the code, from understanding the problem to designing the database and checking that everything works.',
-    es: 'Lo que más me gusta es crear cosas: aplicaciones, webs o experimentos como un juego que se controla moviendo las manos delante de la webcam. También disfruto de lo que rodea al código, desde entender el problema hasta diseñar la base de datos y comprobar que todo funciona.',
+    en: 'When I develop, I look beyond whether the code works. I enjoy understanding the full life cycle of a product: structuring the data well, taking care of the user experience, and ensuring quality through testing and version control. I adapt easily to collaborative environments and agile methodologies.',
+    es: 'A la hora de desarrollar, no me quedo solo en que el código funcione: disfruto entendiendo el ciclo completo de un producto: estructurar bien los datos, cuidar la experiencia de usuario y asegurar la calidad mediante testing y control de versiones. Me adapto con facilidad a entornos colaborativos y metodologías ágiles.',
   },
   {
-    en: 'I like tinkering with different technologies and learning as I go, which is why my projects range from Redis queues to computer vision. Now I’m looking for my first job as a developer, and I’m keen to learn from people with more experience.',
-    es: 'Me gusta trastear con tecnologías distintas y aprender sobre la marcha, por eso en mis proyectos hay desde colas con Redis hasta visión por computador. Ahora busco mi primer trabajo como desarrollador y tengo ganas de aprender de gente con más experiencia.',
+    en: 'I’m now looking for opportunities as a junior developer where I can contribute this technical foundation, keep learning good practices alongside an experienced team and take on real problems.',
+    es: 'Ahora busco oportunidades profesionales como desarrollador junior donde pueda aportar esta base técnica, seguir aprendiendo buenas prácticas junto a un equipo con experiencia y enfrentarme a problemas reales.',
   },
 ];

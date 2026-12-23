@@ -59,7 +59,8 @@ export interface Profile {
   name: string;
   role: Localized;
   location: Localized;
-  bio: Localized;
+  /** One entry per paragraph. */
+  bio: Localized[];
   availability: Localized;
   email: string;
   githubUrl: string;
