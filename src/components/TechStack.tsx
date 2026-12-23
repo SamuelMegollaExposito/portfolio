@@ -6,13 +6,13 @@ export function TechStack() {
   const { ui, t } = usePreferences();
   return (
     <Section id="stack" title={ui.stackTitle}>
-      <Reveal className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal className="grid gap-4 md:grid-cols-2">
         {skillGroups.map((group) => (
-          <div key={group.id}>
-            <h3 className="border-b border-ink pb-3 text-lg font-semibold">{t(group.title)}</h3>
-            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
+          <div key={group.id} className="rounded-lg bg-surface p-6">
+            <h3 className="text-lg font-semibold">{t(group.title)}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {group.skills.map((skill) => (
-                <li key={skill} className="border-b border-line py-2.5 text-muted">
+                <li key={skill} className="rounded-md bg-raised px-2.5 py-1 font-mono text-sm text-muted">
                   {skill}
                 </li>
               ))}

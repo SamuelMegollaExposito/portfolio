@@ -27,10 +27,10 @@ interface SectionProps {
 
 export function Section({ id, title, intro, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-20 sm:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-16 sm:py-24">
       <div className="shell">
         <Reveal className="mb-10 max-w-2xl sm:mb-12">
-          <h2 id={`${id}-title`} className="text-3xl font-semibold sm:text-4xl">
+          <h2 id={`${id}-title`} className="text-3xl font-bold sm:text-4xl">
             {title}
           </h2>
           {intro && <p className="mt-3 text-lg text-muted">{intro}</p>}
@@ -42,8 +42,8 @@ export function Section({ id, title, intro, children }: SectionProps) {
 }
 
 const buttonStyles = {
-  primary: 'bg-accent text-on-accent hover:opacity-90',
-  secondary: 'border border-line bg-surface text-ink hover:border-muted',
+  primary: 'bg-accent text-on-accent hover:brightness-110',
+  secondary: 'bg-raised text-ink hover:bg-line',
 } as const;
 
 interface ButtonLinkProps extends ComponentProps<'a'> {
@@ -57,7 +57,7 @@ export function ButtonLink({ variant = 'secondary', className = '', href, ...pro
     <a
       href={href}
       {...external}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition ${buttonStyles[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3.5 text-sm font-semibold whitespace-nowrap transition ${buttonStyles[variant]} ${className}`}
       {...props}
     />
   );
@@ -98,8 +98,8 @@ export function CategoryFilter({ items, value, onChange }: CategoryFilterProps) 
             type="button"
             aria-pressed={active}
             onClick={() => onChange(filter)}
-            className={`min-h-11 rounded-lg border px-4 text-sm font-medium transition ${
-              active ? 'border-ink bg-ink text-bg' : 'border-line text-muted hover:border-muted hover:text-ink'
+            className={`min-h-11 rounded-md px-4 text-sm font-semibold transition ${
+              active ? 'bg-ink text-bg' : 'bg-raised text-muted hover:text-ink'
             }`}
           >
             {ui.categories[filter]} <span className="ml-1 font-mono text-xs">{count}</span>

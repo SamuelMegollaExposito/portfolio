@@ -41,7 +41,7 @@ export function StackPile() {
   }, [reducedMotion]);
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="min-w-0 overflow-hidden rounded-lg border border-line bg-surface">
       {/* Decorative: the same technologies are listed as text in the tech stack section. */}
       <div
         ref={area}

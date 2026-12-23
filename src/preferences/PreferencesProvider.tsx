@@ -33,7 +33,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0c0d0f' : '#ffffff');
+      ?.setAttribute('content', theme === 'dark' ? '#121212' : '#f8fafc');
     save('theme', theme);
   }, [theme]);
 

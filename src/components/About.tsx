@@ -13,11 +13,11 @@ export function About() {
             <p key={paragraph.en}>{t(paragraph)}</p>
           ))}
         </div>
-        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="rounded-lg bg-surface p-6 sm:p-8">
           <GraduationCap size={28} aria-hidden="true" className="text-accent" />
           <h3 className="mt-4 text-xl font-semibold">{t(education.degree)}</h3>
           <p className="mt-1">{t(education.school)}</p>
-          <p className="text-muted">{t(education.period)}</p>
+          <p className="mt-1 font-mono text-sm text-muted">{t(education.period)}</p>
           <h4 className="mt-6 font-medium">{ui.courseworkTitle}</h4>
           <ul className="mt-2 space-y-1 text-muted">
             {education.coursework.map((course) => (

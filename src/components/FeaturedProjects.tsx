@@ -16,7 +16,7 @@ interface ProjectCardProps {
 function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const { ui, t } = usePreferences();
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-muted">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-muted">
       <div className="border-b border-line">
         <ProjectCover cover={project.cover} />
       </div>
@@ -42,7 +42,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-label={`${ui.details}: ${project.title}`}
-        className="absolute inset-0 flex items-end justify-end rounded-2xl p-6 focus-visible:-outline-offset-2 sm:p-7"
+        className="absolute inset-0 flex items-end justify-end rounded-lg p-6 focus-visible:-outline-offset-2 sm:p-7"
       >
         <span className="flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 group-hover:underline">
           {ui.details}

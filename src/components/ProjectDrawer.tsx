@@ -62,7 +62,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
           </div>
 
           <figure>
-            <div className="overflow-hidden rounded-xl border border-line">
+            <div className="overflow-hidden rounded-lg border border-line">
               <ProjectCover cover={project.cover} />
             </div>
             {project.cover.kind === 'image' && (
@@ -98,7 +98,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                       width={1280}
                       height={800}
                       loading="lazy"
-                      className="h-auto w-full rounded-xl border border-line"
+                      className="h-auto w-full rounded-lg border border-line"
                     />
                     <figcaption className="mt-2 text-sm text-muted">{t(shot.alt)}</figcaption>
                   </figure>
@@ -112,7 +112,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
               <h3 className="mb-4 text-xl font-semibold">{ui.runLocally}</h3>
               <pre
                 tabIndex={0}
-                className="overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
+                className="overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-sm leading-relaxed"
               >
                 {project.runLocally}
               </pre>

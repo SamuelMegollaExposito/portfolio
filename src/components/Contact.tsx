@@ -32,7 +32,7 @@ function CopyEmailButton() {
     <button
       type="button"
       onClick={() => void copy()}
-      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-on-accent transition hover:opacity-90"
+      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-3.5 text-sm font-semibold text-on-accent transition hover:brightness-110"
     >
       {state === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
       <span aria-live="polite">{label}</span>
@@ -43,9 +43,9 @@ function CopyEmailButton() {
 export function Contact() {
   const { ui } = usePreferences();
   return (
-    <footer id="contact" className="border-t border-line bg-surface">
+    <footer id="contact" className="mt-8 bg-surface">
       <Reveal className="shell py-20 sm:py-28">
-        <h2 className="text-3xl font-semibold sm:text-4xl">{ui.contactTitle}</h2>
+        <h2 className="text-3xl font-bold sm:text-4xl">{ui.contactTitle}</h2>
         <p className="mt-3 max-w-xl text-lg text-muted">{ui.contactIntro}</p>
         <a
           href={`mailto:${profile.email}`}
