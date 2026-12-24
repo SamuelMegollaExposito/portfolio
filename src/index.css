@@ -47,8 +47,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     scrollbar-gutter: stable;
+
+    /* Room for the sticky header. */
+    @media (width >= 48rem) {
+      scroll-padding-top: 4rem;
+    }
   }
 
   html:has(dialog[open]) {
@@ -112,6 +116,11 @@
     opacity: 0;
     transition: opacity 0.4s;
     will-change: transform;
+  }
+
+  /* Leaves the space to the on-screen keyboard while writing in the form. */
+  body:has(form :is(input, textarea):focus) .mobile-nav {
+    visibility: hidden;
   }
 
   .drawer {
