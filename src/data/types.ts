@@ -63,8 +63,8 @@ export interface Profile {
   bio: Localized[];
   availability: Localized;
   email: string;
-  /** FormSubmit endpoint that receives the contact form. */
-  contactFormUrl: string;
+  /** Public Web3Forms access key. The contact form is hidden while this is null. */
+  contactFormKey: string | null;
   githubUrl: string;
   linkedinUrl: string;
   /** Path inside `public/` (for example "cv.pdf"). The CV button is hidden while this is null. */

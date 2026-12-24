@@ -67,7 +67,7 @@ export function Contact() {
             </ButtonLink>
           </div>
         </div>
-        <ContactForm />
+        {profile.contactFormKey && <ContactForm accessKey={profile.contactFormKey} />}
       </Reveal>
       <div className="border-t border-line">
         <p className="shell pt-6 pb-28 text-sm md:pb-6 text-muted">

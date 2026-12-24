@@ -31,7 +31,7 @@ export const profile: Profile = {
     es: 'Disponible para puestos de desarrollo junior',
   },
   email: 'megollaexposito@gmail.com',
-  contactFormUrl: 'https://formsubmit.co/ajax/megollaexposito@gmail.com',
+  contactFormKey: 'ea670017-82a0-4f56-8572-d378871a0f48',
   githubUrl: GITHUB,
   linkedinUrl: 'https://www.linkedin.com/in/samuel-megolla-973818455/',
   cvPath: 'cv.pdf',

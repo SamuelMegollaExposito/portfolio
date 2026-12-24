@@ -70,9 +70,9 @@ Replace `public/cv.pdf`. To hide the download button, set `cvPath: null` in `pro
 
 ### Contact form
 
-The site has no server, so the form posts to [FormSubmit](https://formsubmit.co), which forwards each message by email.
-The address is set in `contactFormUrl` in `profile`. FormSubmit asks for a one-time confirmation: the first message sent
-from a new domain triggers an activation email, and messages arrive once its link is opened.
+The site has no server, so the form posts to [Web3Forms](https://web3forms.com), which forwards each message by email.
+Create an access key there and set it as `contactFormKey` in `profile`. The key is public by design: it only allows
+sending messages to its owner. The form is hidden while the key is `null`.
 
 ## Deployment
 

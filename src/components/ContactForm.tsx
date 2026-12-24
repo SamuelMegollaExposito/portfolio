@@ -18,7 +18,7 @@ function Field({ label, ...props }: { label: string } & ComponentProps<'input'>)
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ accessKey }: { accessKey: string }) {
   const { ui } = usePreferences();
   const [status, setStatus] = useState<Status>('idle');
   const sending = status === 'sending';
@@ -32,7 +32,7 @@ export function ContactForm() {
 
     setStatus('sending');
     try {
-      await sendMessage({
+      await sendMessage(accessKey, {
         name: read('name'),
         email: read('email'),
         subject: read('subject'),
