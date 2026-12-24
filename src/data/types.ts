@@ -63,17 +63,12 @@ export interface Profile {
   bio: Localized[];
   availability: Localized;
   email: string;
+  /** FormSubmit endpoint that receives the contact form. */
+  contactFormUrl: string;
   githubUrl: string;
   linkedinUrl: string;
   /** Path inside `public/` (for example "cv.pdf"). The CV button is hidden while this is null. */
   cvPath: string | null;
-}
-
-/** A piece of the interactive pile in the hero. */
-export interface HeroBlock {
-  label: string;
-  size: 'sm' | 'md' | 'lg';
-  tone: 'accent' | 'ink' | 'soft';
 }
 
 export interface Education {

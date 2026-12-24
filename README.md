@@ -9,7 +9,7 @@ Personal website of **Samuel Megolla Expósito**, final-year Computer Engineerin
 - Projects with category filters and a detail drawer
 - Responsive, keyboard accessible and respectful of reduced-motion settings
 
-The blocks at the top of the page have real physics: grab one with the mouse or a finger and throw it.
+On large screens, the project blocks at the top have real physics: throw one around, or click it to open the project.
 
 **Stack:** React, TypeScript (strict), Vite, Tailwind CSS, Framer Motion, Matter.js and Lucide.
 
@@ -67,6 +67,12 @@ Smaller projects go in `repositories`, which feeds the "More work" list.
 ### Update the CV
 
 Replace `public/cv.pdf`. To hide the download button, set `cvPath: null` in `profile`.
+
+### Contact form
+
+The site has no server, so the form posts to [FormSubmit](https://formsubmit.co), which forwards each message by email.
+The address is set in `contactFormUrl` in `profile`. FormSubmit asks for a one-time confirmation: the first message sent
+from a new domain triggers an activation email, and messages arrive once its link is opened.
 
 ## Deployment
 

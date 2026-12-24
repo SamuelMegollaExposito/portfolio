@@ -2,7 +2,7 @@
  * Single source of truth for the content of the site.
  * Edit this file to update personal details, projects, skills or education.
  */
-import type { Education, FeaturedProject, HeroBlock, Localized, Profile, Repository, SkillGroup } from './types';
+import type { Education, FeaturedProject, Localized, Profile, Repository, SkillGroup } from './types';
 
 const GITHUB = 'https://github.com/SamuelMegollaExposito';
 
@@ -31,28 +31,11 @@ export const profile: Profile = {
     es: 'Disponible para puestos de desarrollo junior',
   },
   email: 'megollaexposito@gmail.com',
+  contactFormUrl: 'https://formsubmit.co/ajax/megollaexposito@gmail.com',
   githubUrl: GITHUB,
   linkedinUrl: 'https://www.linkedin.com/in/samuel-megolla-973818455/',
   cvPath: 'cv.pdf',
 };
-
-/** Blocks of the interactive pile at the top of the page. About a dozen fit well. */
-export const heroBlocks: HeroBlock[] = [
-  { label: 'TypeScript', size: 'lg', tone: 'accent' },
-  { label: 'React', size: 'lg', tone: 'ink' },
-  { label: 'PostgreSQL', size: 'lg', tone: 'soft' },
-  { label: 'C++', size: 'lg', tone: 'ink' },
-  { label: 'Docker', size: 'md', tone: 'accent' },
-  { label: 'Node.js', size: 'md', tone: 'soft' },
-  { label: 'Python', size: 'lg', tone: 'soft' },
-  { label: 'Redis', size: 'md', tone: 'accent' },
-  { label: 'Fastify', size: 'md', tone: 'ink' },
-  { label: 'Prisma', size: 'sm', tone: 'soft' },
-  { label: 'Linux', size: 'md', tone: 'soft' },
-  { label: 'Git', size: 'md', tone: 'ink' },
-  { label: 'Tailwind', size: 'sm', tone: 'accent' },
-  { label: 'SQL', size: 'sm', tone: 'ink' },
-];
 
 export const featuredProjects: FeaturedProject[] = [
   {
