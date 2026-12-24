@@ -2,13 +2,15 @@ import { motion } from 'framer-motion';
 import { FileDown, Mail, MapPin } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { asset } from '../lib/asset';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import { usePreferences } from '../preferences/context';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { StackPile } from './StackPile';
+import { ProjectPile, type ProjectPileProps } from './ProjectPile';
 import { ButtonLink } from './ui';
 
-export function Hero() {
+export function Hero(pileProps: ProjectPileProps) {
   const { ui, t } = usePreferences();
+  const isDesktop = useMediaQuery('(min-width: 64rem)');
 
   return (
     <motion.section
@@ -65,7 +67,7 @@ export function Hero() {
           </ButtonLink>
         </div>
       </div>
-      <StackPile />
+      {isDesktop && <ProjectPile {...pileProps} />}
     </motion.section>
   );
 }

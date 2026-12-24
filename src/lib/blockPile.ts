@@ -3,6 +3,8 @@ import { Bodies, Body, Composite, Constraint, Engine, Query, Sleeping, type Vect
 const STEP = 1000 / 60;
 const WALL = 400;
 const MAX_SPEED = 28;
+/** Pointer travel, in pixels, that turns a click into a drag. */
+const DRAG_THRESHOLD = 6;
 
 export interface BlockPile {
   /** Lifts every block and lets the pile fall again. */
@@ -24,7 +26,8 @@ export function createBlockPile(container: HTMLElement, elements: HTMLElement[],
   let width = container.clientWidth;
   let height = container.clientHeight;
   let walls: Body[] = [];
-  let drag: { constraint: Constraint; pointerId: number } | null = null;
+  let drag: { constraint: Constraint; pointerId: number; start: Vector } | null = null;
+  let dragged = false;
   let frame = 0;
   let previous = 0;
   let pending = 0;
@@ -129,6 +132,7 @@ export function createBlockPile(container: HTMLElement, elements: HTMLElement[],
 
   const onPointerDown = (event: PointerEvent) => {
     if (drag || event.button !== 0) return;
+    dragged = false;
     const point = pointIn(event);
     const body = Query.point(bodies, point)[0];
     if (!body) return;
@@ -142,15 +146,18 @@ export function createBlockPile(container: HTMLElement, elements: HTMLElement[],
       damping: 0.1,
     });
     Composite.add(engine.world, constraint);
-    drag = { constraint, pointerId: event.pointerId };
-    container.setPointerCapture(event.pointerId);
-    container.dataset.dragging = '';
+    drag = { constraint, pointerId: event.pointerId, start: point };
     run();
   };
 
   const onPointerMove = (event: PointerEvent) => {
     if (drag?.pointerId !== event.pointerId) return;
-    drag.constraint.pointA = pointIn(event);
+    const point = pointIn(event);
+    drag.constraint.pointA = point;
+    if (!dragged && Math.hypot(point.x - drag.start.x, point.y - drag.start.y) > DRAG_THRESHOLD) {
+      dragged = true;
+      container.dataset.dragging = '';
+    }
     if (drag.constraint.bodyB) Sleeping.set(drag.constraint.bodyB, false);
   };
 
@@ -161,17 +168,18 @@ export function createBlockPile(container: HTMLElement, elements: HTMLElement[],
     delete container.dataset.dragging;
   };
 
-  // Touching a block drags it. Touching the empty space still scrolls the page.
-  const onTouchStart = (event: TouchEvent) => {
-    const touch = event.touches[0];
-    if (touch && Query.point(bodies, pointIn(touch)).length > 0) event.preventDefault();
+  // Releasing a dragged block must not count as a click on it. Keyboard clicks have no detail.
+  const onClick = (event: MouseEvent) => {
+    if (dragged && event.detail > 0) event.stopPropagation();
+    dragged = false;
   };
 
   container.addEventListener('pointerdown', onPointerDown);
-  container.addEventListener('pointermove', onPointerMove);
-  container.addEventListener('pointerup', onPointerEnd);
-  container.addEventListener('pointercancel', onPointerEnd);
-  container.addEventListener('touchstart', onTouchStart, { passive: false });
+  container.addEventListener('click', onClick, { capture: true });
+  // On the window, so that a drag continues outside the panel.
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerEnd);
+  window.addEventListener('pointercancel', onPointerEnd);
 
   const resizeObserver = new ResizeObserver(() => {
     if (container.clientWidth === width && container.clientHeight === height) return;
@@ -205,10 +213,11 @@ export function createBlockPile(container: HTMLElement, elements: HTMLElement[],
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       container.removeEventListener('pointerdown', onPointerDown);
-      container.removeEventListener('pointermove', onPointerMove);
-      container.removeEventListener('pointerup', onPointerEnd);
-      container.removeEventListener('pointercancel', onPointerEnd);
-      container.removeEventListener('touchstart', onTouchStart);
+      container.removeEventListener('click', onClick, { capture: true });
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerEnd);
+      window.removeEventListener('pointercancel', onPointerEnd);
+      delete container.dataset.dragging;
       Engine.clear(engine);
     },
   };
