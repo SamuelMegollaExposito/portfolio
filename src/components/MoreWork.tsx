@@ -15,10 +15,7 @@ function RepositoryRow({ repository }: { repository: Repository }) {
   const title = t(repository.title);
   return (
     <li className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 rounded-lg bg-surface px-5 py-3.5 transition hover:bg-raised md:grid-cols-[minmax(0,12.5rem)_minmax(0,1fr)_6.25rem_5.5rem]">
-      <div className="min-w-0">
-        <h4 className="font-semibold">{title}</h4>
-        <p className="truncate font-mono text-xs text-muted">{repository.name}</p>
-      </div>
+      <h4 className="min-w-0 font-semibold">{title}</h4>
       <p className="col-span-2 row-start-2 text-sm text-muted md:col-span-1 md:row-start-auto">
         {t(repository.description)}
       </p>
@@ -69,7 +66,7 @@ export function MoreWork() {
               {repositories
                 .filter((repository) => repository.group === group)
                 .map((repository) => (
-                  <RepositoryRow key={repository.name} repository={repository} />
+                  <RepositoryRow key={repository.repoUrl} repository={repository} />
                 ))}
             </ul>
           </Reveal>

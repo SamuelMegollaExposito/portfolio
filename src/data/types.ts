@@ -40,8 +40,6 @@ export interface FeaturedProject {
 }
 
 export interface Repository {
-  /** Exact repository name on GitHub. */
-  name: string;
   title: Localized;
   description: Localized;
   year: number;

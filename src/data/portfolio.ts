@@ -473,7 +473,6 @@ export const featuredProjects: FeaturedProject[] = [
 
 export const repositories: Repository[] = [
   {
-    name: 'uptime-monitor',
     title: { en: 'Uptime Monitor', es: 'Monitor de disponibilidad' },
     description: {
       en: 'Self-hosted uptime monitor. The PostgreSQL schema and a custom SQL migration runner are done; the API and dashboard come next.',
@@ -486,7 +485,6 @@ export const repositories: Repository[] = [
     inProgress: true,
   },
   {
-    name: 'DSI_junio2025-api',
     title: { en: 'Library REST API', es: 'API REST de biblioteca' },
     description: {
       en: 'REST API for books and readers with Express and MongoDB, with tests and a CI workflow.',
@@ -498,7 +496,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/DSI_junio2025-api`,
   },
   {
-    name: 'redes-quiz-app',
     title: { en: 'Networks Quiz', es: 'Quiz de redes' },
     description: {
       en: 'Study app for computer networks, with true-or-false questions and explanations.',
@@ -511,43 +508,39 @@ export const repositories: Repository[] = [
     demoUrl: 'https://samuelmegollaexposito.github.io/redes-quiz-app/',
   },
   {
-    name: 'p04_Expresiones_Regulares',
     title: { en: 'HTML Analyzer', es: 'Analizador de HTML' },
     description: {
       en: 'Reads an HTML file with regular expressions and reports its structure, tags, attributes and comments.',
       es: 'Lee un archivo HTML con expresiones regulares e informa de su estructura, etiquetas, atributos y comentarios.',
     },
-    year: 2026,
+    year: 2025,
     language: 'C++',
     group: 'algorithms',
     repoUrl: `${GITHUB}/p04_Expresiones_Regulares`,
   },
   {
-    name: 'p06_Simulador_DFA',
     title: { en: 'DFA Simulator', es: 'Simulador de autómatas' },
     description: {
       en: 'Loads a deterministic finite automaton from a file and shows, step by step, whether it accepts each string.',
       es: 'Carga un autómata finito determinista de un fichero y muestra paso a paso si acepta cada cadena.',
     },
-    year: 2026,
+    year: 2025,
     language: 'C++',
     group: 'algorithms',
     repoUrl: `${GITHUB}/p06_Simulador_DFA`,
   },
   {
-    name: 'p08_DFA_a_Gramatica_Regular',
     title: { en: 'DFA to Regular Grammar', es: 'De autómata a gramática' },
     description: {
       en: 'Converts a deterministic finite automaton into an equivalent regular grammar.',
       es: 'Convierte un autómata finito determinista en una gramática regular equivalente.',
     },
-    year: 2026,
+    year: 2025,
     language: 'C++',
     group: 'algorithms',
     repoUrl: `${GITHUB}/p08_DFA_a_Gramatica_Regular`,
   },
   {
-    name: 'p03_chacha20',
     title: { en: 'ChaCha20', es: 'ChaCha20' },
     description: {
       en: 'Block generator of the ChaCha20 stream cipher, checked against the RFC 8439 example.',
@@ -559,7 +552,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/p03_chacha20`,
   },
   {
-    name: 'p06_RIJNDAEL',
     title: { en: 'AES-128 Step by Step', es: 'AES-128 paso a paso' },
     description: {
       en: 'Encrypts one block with Rijndael and prints the subkey and the state of every round.',
@@ -571,7 +563,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/p06_RIJNDAEL`,
   },
   {
-    name: 'p08_deffie',
     title: { en: 'Diffie-Hellman', es: 'Diffie-Hellman' },
     description: {
       en: 'Key exchange between two people, with a trace of the fast modular exponentiation.',
@@ -583,7 +574,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/p08_deffie`,
   },
   {
-    name: 'p04_SSI_LAGPS',
     title: { en: 'GPS Codes', es: 'Códigos GPS' },
     description: {
       en: 'Generates the C/A code of GPS satellites with two shift registers.',
@@ -595,7 +585,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/p04_SSI_LAGPS`,
   },
   {
-    name: 'p02_SSI_vigenere',
     title: { en: 'Vigenère Cipher', es: 'Cifrado de Vigenère' },
     description: {
       en: 'Vigenère cipher written for a computer security course.',
@@ -607,7 +596,6 @@ export const repositories: Repository[] = [
     repoUrl: `${GITHUB}/p02_SSI_vigenere`,
   },
   {
-    name: 'p01_SSI_vernam',
     title: { en: 'Vernam Cipher', es: 'Cifrado de Vernam' },
     description: {
       en: 'Vernam cipher with a randomly generated key.',
