@@ -2,26 +2,8 @@ import type { Cover } from '../data/types';
 import { asset } from '../lib/asset';
 import { SAMPLE_HANDS } from '../lib/gestures';
 import { usePreferences } from '../preferences/context';
+import { CbcCover, FtpSessionCover, PathCover, ScheduleCover } from './DrawnCovers';
 import { HandSkeleton } from './HandSkeleton';
-
-// Excerpt of the real report the C++ tool writes for its sample input.
-const REPORT = `PROGRAM: entrada.html
-
-STRUCTURE:
-HTML: True
-HEAD: True
-BODY: True
-DOCTYPE: HTML5
-
-ATTRIBUTES:
-[Line 12] a
-href = "https://campusvirtual.ull.es"
-class = "enlace"
-
-[Line 18] img
-src = "regex.png"
-alt = "Expresiones regulares"
-width = "400"`;
 
 const frame = 'aspect-[16/10] w-full overflow-hidden bg-raised';
 
@@ -50,12 +32,28 @@ export function ProjectCover({ cover }: { cover: Cover }) {
           ))}
         </div>
       );
-    case 'html-report':
+    case 'schedule':
       return (
-        <div className={`${frame} px-6 pt-6`}>
-          <pre className="h-full overflow-hidden rounded-t-lg border border-b-0 border-line bg-bg p-4 font-mono text-[0.7rem] leading-relaxed text-muted sm:text-xs">
-            {REPORT}
-          </pre>
+        <div className={frame}>
+          <ScheduleCover />
+        </div>
+      );
+    case 'path':
+      return (
+        <div className={frame}>
+          <PathCover />
+        </div>
+      );
+    case 'cbc':
+      return (
+        <div className={frame}>
+          <CbcCover />
+        </div>
+      );
+    case 'ftp-session':
+      return (
+        <div className={frame}>
+          <FtpSessionCover />
         </div>
       );
   }

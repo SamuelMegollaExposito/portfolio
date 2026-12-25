@@ -3,7 +3,10 @@ export type Language = 'en' | 'es';
 /** A text available in every supported language. */
 export type Localized = Record<Language, string>;
 
-export type Category = 'full-stack' | 'systems' | 'university';
+export type Category = 'full-stack' | 'ai' | 'systems' | 'university';
+
+/** Subjects that group the "More work" list. */
+export type WorkGroup = 'web' | 'algorithms' | 'security';
 
 export interface Screenshot {
   /** Path inside `public/`, without a leading slash. */
@@ -12,17 +15,17 @@ export interface Screenshot {
 }
 
 /** Projects without a graphical UI use one of the drawn covers. */
-export type Cover = ({ kind: 'image' } & Screenshot) | { kind: 'hand' } | { kind: 'html-report' };
+export type Cover = ({ kind: 'image' } & Screenshot) | { kind: 'hand' | 'schedule' | 'path' | 'ftp-session' | 'cbc' };
 
 export interface FeaturedProject {
   slug: string;
-  title: string;
+  title: Localized;
   year: number;
   origin: 'personal' | 'coursework';
   categories: Category[];
   /** One or two sentences shown on the card. */
   summary: Localized;
-  /** What the project proves technically. Shown on the card. */
+  /** Technical side of the project in one line. Shown on the card below the summary. */
   demonstrates: Localized;
   /** Longer introduction for the detail drawer. */
   overview: Localized;
@@ -43,7 +46,7 @@ export interface Repository {
   description: Localized;
   year: number;
   language: string;
-  categories: Category[];
+  group: WorkGroup;
   repoUrl: string;
   demoUrl?: string;
   inProgress?: boolean;

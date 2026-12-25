@@ -43,12 +43,12 @@ Every visible text has an `en` and an `es` version, and the build fails if one i
 ```ts
 {
   slug: 'my-project',
-  title: 'My Project',
+  title: { en: 'My Project', es: 'Mi proyecto' },
   year: 2027,
   origin: 'personal',            // or 'coursework'
-  categories: ['full-stack'],    // 'full-stack' | 'systems' | 'university'
+  categories: ['full-stack'],    // 'full-stack' | 'ai' | 'systems' | 'university'
   summary: { en: 'What it is.', es: 'Qué es.' },
-  demonstrates: { en: 'Technical skills it proves.', es: 'Habilidades técnicas que demuestra.' },
+  demonstrates: { en: 'The technical side.', es: 'La parte técnica.' },
   overview: { en: 'Introduction for the drawer.', es: 'Introducción para el panel.' },
   highlights: [{ en: 'One technical decision.', es: 'Una decisión técnica.' }],
   stack: ['TypeScript', 'React'],
@@ -62,7 +62,9 @@ Every visible text has an `en` and an `es` version, and the build fails if one i
 }
 ```
 
-Smaller projects go in `repositories`, which feeds the "More work" list.
+Projects without an interface can use a drawn cover from `DrawnCovers.tsx`.
+
+Smaller projects go in `repositories`, which feeds the "More work" list. Their `group` sets the subject they appear under.
 
 ### Update the CV
 

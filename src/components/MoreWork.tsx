@@ -1,10 +1,11 @@
 import { ExternalLink } from 'lucide-react';
 import { repositories } from '../data/portfolio';
-import type { Repository } from '../data/types';
-import { repositoryId } from '../lib/repositoryId';
+import type { Repository, WorkGroup } from '../data/types';
 import { usePreferences } from '../preferences/context';
 import { GithubIcon } from './BrandIcons';
-import { CategoryFilter, Reveal, Section, type CategoryFilterValue } from './ui';
+import { Reveal, Section } from './ui';
+
+const GROUPS: WorkGroup[] = ['web', 'algorithms', 'security'];
 
 const iconLink =
   'inline-flex size-11 items-center justify-center rounded-md text-muted transition hover:bg-line hover:text-ink';
@@ -13,13 +14,9 @@ function RepositoryRow({ repository }: { repository: Repository }) {
   const { ui, t } = usePreferences();
   const title = t(repository.title);
   return (
-    <li
-      id={repositoryId(repository)}
-      tabIndex={-1}
-      className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 rounded-lg bg-surface px-5 py-4 outline-none transition hover:bg-raised focus:ring-2 focus:ring-accent md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_7rem_5.5rem]"
-    >
+    <li className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 rounded-lg bg-surface px-5 py-3.5 transition hover:bg-raised md:grid-cols-[minmax(0,12.5rem)_minmax(0,1fr)_6.25rem_5.5rem]">
       <div className="min-w-0">
-        <h3 className="font-semibold">{title}</h3>
+        <h4 className="font-semibold">{title}</h4>
         <p className="truncate font-mono text-xs text-muted">{repository.name}</p>
       </div>
       <p className="col-span-2 row-start-2 text-sm text-muted md:col-span-1 md:row-start-auto">
@@ -60,25 +57,24 @@ function RepositoryRow({ repository }: { repository: Repository }) {
   );
 }
 
-interface MoreWorkProps {
-  filter: CategoryFilterValue;
-  onFilterChange: (filter: CategoryFilterValue) => void;
-}
-
-export function MoreWork({ filter, onFilterChange }: MoreWorkProps) {
+export function MoreWork() {
   const { ui } = usePreferences();
-  const visible = repositories.filter((r) => filter === 'all' || r.categories.includes(filter));
-
   return (
     <Section id="work" title={ui.workTitle} intro={ui.workIntro}>
-      <CategoryFilter items={repositories} value={filter} onChange={onFilterChange} />
-      <Reveal>
-        <ul className="space-y-2">
-          {visible.map((repository) => (
-            <RepositoryRow key={repository.name} repository={repository} />
-          ))}
-        </ul>
-      </Reveal>
+      <div className="space-y-12">
+        {GROUPS.map((group) => (
+          <Reveal key={group} className="grid gap-x-10 gap-y-4 lg:grid-cols-[13rem_minmax(0,1fr)]">
+            <h3 className="text-lg font-semibold lg:pt-4">{ui.workGroups[group]}</h3>
+            <ul className="space-y-2">
+              {repositories
+                .filter((repository) => repository.group === group)
+                .map((repository) => (
+                  <RepositoryRow key={repository.name} repository={repository} />
+                ))}
+            </ul>
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }

@@ -53,7 +53,7 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
         <div className="space-y-9 px-5 py-8 sm:px-8">
           <div>
             <h2 id="drawer-title" className="text-3xl font-semibold sm:text-4xl">
-              {project.title}
+              {t(project.title)}
             </h2>
             <p className="mt-4 text-lg text-muted">{t(project.overview)}</p>
             <div className="mt-6 flex flex-wrap gap-3">

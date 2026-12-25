@@ -77,7 +77,7 @@ export function Tags({ items }: { items: string[] }) {
 
 export type CategoryFilterValue = Category | 'all';
 
-const FILTERS: CategoryFilterValue[] = ['all', 'full-stack', 'systems', 'university'];
+const FILTERS: CategoryFilterValue[] = ['all', 'full-stack', 'ai', 'systems', 'university'];
 
 interface CategoryFilterProps {
   items: readonly { categories: Category[] }[];
